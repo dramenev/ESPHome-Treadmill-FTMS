@@ -6,7 +6,7 @@ api:
 
 ota:
   - platform: esphome
-    password: !secret ota_password
+    encryption:
     # Bluetooth shares the radio with Wi-Fi: switch it off for the upload (faster, fewer stalls).
     # Success reboots the board (BLE comes back on boot); on error turn it back on.
     on_begin:
