@@ -1,6 +1,6 @@
 esphome:
   includes:
-    - treadmill_nextion_output.h
+    - smart-treadmill/treadmill_nextion_output.h
   on_boot:
     - priority: 900
       then:
