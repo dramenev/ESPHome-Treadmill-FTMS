@@ -4,7 +4,7 @@
 namespace treadmill_web {
 // gzip of the page (browsers inflate it themselves): ~3x less flash and Wi-Fi time than raw HTML.
 static const uint8_t DASHBOARD_GZ[] = {
-31,139,8,0,0,0,0,0,2,255,196,189,219,114,228,56,150,32,248,30,95,193,137,176,218,9,117,137,10,94,253,34,
+31,139,8,0,0,0,0,0,2,3,196,189,219,114,228,56,150,32,248,30,95,193,137,176,218,9,117,137,10,94,253,34,
 101,132,205,116,77,86,77,219,84,117,151,117,213,236,204,90,90,154,27,47,160,156,41,119,167,23,73,151,66,41,147,217,
 62,237,7,172,173,237,183,236,211,126,76,127,201,158,115,0,144,0,8,208,93,145,217,181,125,137,148,227,78,224,224,220,
 207,193,119,255,161,108,138,254,249,200,188,109,191,223,125,121,247,29,254,199,219,101,135,251,207,239,219,211,123,175,172,219,
@@ -13243,10 +13243,16 @@ static const uint8_t PWA_0[] = {
 35,48,100,48,102,49,51,34,44,10,32,32,34,105,99,111,110,115,34,58,32,91,10,32,32,32,32,123,34,115,114,99,
 34,58,32,34,47,105,99,111,110,45,49,57,50,46,112,110,103,34,44,32,34,115,105,122,101,115,34,58,32,34,49,57,
 50,120,49,57,50,34,44,32,34,116,121,112,101,34,58,32,34,105,109,97,103,101,47,112,110,103,34,44,32,34,112,117,
-114,112,111,115,101,34,58,32,34,97,110,121,32,109,97,115,107,97,98,108,101,34,125,44,10,32,32,32,32,123,34,115,
-114,99,34,58,32,34,47,105,99,111,110,45,53,49,50,46,112,110,103,34,44,32,34,115,105,122,101,115,34,58,32,34,
-53,49,50,120,53,49,50,34,44,32,34,116,121,112,101,34,58,32,34,105,109,97,103,101,47,112,110,103,34,44,32,34,
-112,117,114,112,111,115,101,34,58,32,34,97,110,121,32,109,97,115,107,97,98,108,101,34,125,10,32,32,93,10,125,10};
+114,112,111,115,101,34,58,32,34,97,110,121,34,125,44,10,32,32,32,32,123,34,115,114,99,34,58,32,34,47,105,99,
+111,110,45,49,57,50,46,112,110,103,34,44,32,34,115,105,122,101,115,34,58,32,34,49,57,50,120,49,57,50,34,44,
+32,34,116,121,112,101,34,58,32,34,105,109,97,103,101,47,112,110,103,34,44,32,34,112,117,114,112,111,115,101,34,58,
+32,34,109,97,115,107,97,98,108,101,34,125,44,10,32,32,32,32,123,34,115,114,99,34,58,32,34,47,105,99,111,110,
+45,53,49,50,46,112,110,103,34,44,32,34,115,105,122,101,115,34,58,32,34,53,49,50,120,53,49,50,34,44,32,34,
+116,121,112,101,34,58,32,34,105,109,97,103,101,47,112,110,103,34,44,32,34,112,117,114,112,111,115,101,34,58,32,34,
+97,110,121,34,125,44,10,32,32,32,32,123,34,115,114,99,34,58,32,34,47,105,99,111,110,45,53,49,50,46,112,110,
+103,34,44,32,34,115,105,122,101,115,34,58,32,34,53,49,50,120,53,49,50,34,44,32,34,116,121,112,101,34,58,32,
+34,105,109,97,103,101,47,112,110,103,34,44,32,34,112,117,114,112,111,115,101,34,58,32,34,109,97,115,107,97,98,108,
+101,34,125,10,32,32,93,10,125,10};
 static const uint8_t PWA_1[] = {
 47,47,32,73,110,115,116,97,108,108,45,111,110,108,121,32,115,101,114,118,105,99,101,32,119,111,114,107,101,114,58,32,
 109,97,107,101,115,32,116,104,101,32,112,97,103,101,32,105,110,115,116,97,108,108,97,98,108,101,32,111,118,101,114,32,
@@ -14798,12 +14804,12 @@ static const uint8_t PWA_4[] = {
 68,136,16,33,66,132,8,17,34,68,136,16,33,66,132,8,17,34,68,136,16,33,66,132,8,17,34,68,136,112,54,252,
 31,66,139,94,105,103,47,124,185,0,0,0,0,73,69,78,68,174,66,96,130};
 static const PwaFile PWA_FILES[] = {{"/manifest.webmanifest","application/manifest+json",PWA_0,sizeof(PWA_0)},{"/sw.js","text/javascript; charset=utf-8",PWA_1,sizeof(PWA_1)},{"/icon-192.png","image/png",PWA_2,sizeof(PWA_2)},{"/icon-512.png","image/png",PWA_3,sizeof(PWA_3)},{"/apple-touch-icon.png","image/png",PWA_4,sizeof(PWA_4)}};
-static const char DASHBOARD_ETAG[] = "\"c3a891b6fd906276\"";
+static const char DASHBOARD_ETAG[] = "\"7bf47dee61dfccd1\"";
 // "/" = tiny loader (never cached, ~0.5 KB); it fetches "/ui?v=<build>", which the browser keeps for a year.
 // New firmware → new build hash → new URL → downloaded once. (ESPHome's IDF server cannot answer 304.)
 static const char DASHBOARD_STUB[] = R"TREADSTUB(<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0d0f13"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Treadmill"><title>Treadmill</title><body style="margin:0;background:#0d0f13;color:#8a93a3;font:14px system-ui;display:grid;place-items:center;height:100vh"><div id="l">Загрузка…</div><script>
 if(window.isSecureContext&&navigator.serviceWorker)navigator.serviceWorker.register('/sw.js').catch(()=>{});
-fetch('/ui?v=c3a891b6fd906276',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{document.open();document.write(h);document.close();}).catch(e=>{document.getElementById('l').innerHTML='Не удалось загрузить интерфейс ('+e.message+') · <a href="/" style="color:#4da3ff">ещё раз</a>';});
+fetch('/ui?v=7bf47dee61dfccd1',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(h=>{document.open();document.write(h);document.close();}).catch(e=>{document.getElementById('l').innerHTML='Не удалось загрузить интерфейс ('+e.message+') · <a href="/" style="color:#4da3ff">ещё раз</a>';});
 </script>)TREADSTUB";
 class DashboardHandler : public AsyncWebHandler {
  public:
